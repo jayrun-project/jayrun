@@ -1,0 +1,351 @@
+{
+  "ac-measured": {
+    "ac_online_samples": 12275,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 215,
+    "model_vectors_checked": 860,
+    "identical_final_digests": 860,
+    "verified_pairs": 430,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "ac-mps": {
+    "ac_online_samples": 2342,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "failed_cells": 5,
+    "verified_pairs_in_failed_cells": 5,
+    "max_absolute_weight_difference": 0.0,
+    "failed": [
+      {
+        "cell": "01-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)"
+        ]
+      },
+      {
+        "cell": "02-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)"
+        ]
+      },
+      {
+        "cell": "03-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)"
+        ]
+      },
+      {
+        "cell": "04-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)"
+        ]
+      },
+      {
+        "cell": "05-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)"
+        ]
+      }
+    ]
+  },
+  "ac-mps-serialized": {
+    "ac_online_samples": 161,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 5,
+    "model_vectors_checked": 20,
+    "identical_final_digests": 20,
+    "verified_pairs": 10,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "ac-ungated": {
+    "ac_online_samples": 754,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 13,
+    "model_vectors_checked": 52,
+    "identical_final_digests": 52,
+    "verified_pairs": 26,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "alternatives-pilot": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 15,
+    "model_vectors_checked": 60,
+    "identical_final_digests": 60,
+    "verified_pairs": 30,
+    "failed_cells": 2,
+    "max_absolute_weight_difference": 0.0,
+    "failed": [
+      {
+        "cell": "01-dask-primary-concurrent-batch",
+        "reasons": [
+          "driver failed or timed out (see console log)",
+          "missing executions"
+        ]
+      },
+      {
+        "cell": "01-kedro-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)",
+          "missing executions"
+        ]
+      }
+    ]
+  },
+  "dask-correction": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 4,
+    "identical_final_digests": 4,
+    "verified_pairs": 2,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "kedro-correction": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 4,
+    "identical_final_digests": 4,
+    "verified_pairs": 2,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "local-batch": {
+    "ac_online_samples": 1126,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 40,
+    "model_vectors_checked": 160,
+    "identical_final_digests": 160,
+    "verified_pairs": 80,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "local-batch-pilot": {
+    "ac_online_samples": 76,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 2,
+    "model_vectors_checked": 8,
+    "identical_final_digests": 8,
+    "verified_pairs": 4,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "measured": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 215,
+    "model_vectors_checked": 860,
+    "identical_final_digests": 860,
+    "verified_pairs": 430,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "mps": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "mps-measured": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "interrupted_cells": 1,
+    "unstarted_cells": 4,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "parsl-cpu-control": {
+    "ac_online_samples": 83,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "pilot": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 13,
+    "model_vectors_checked": 52,
+    "identical_final_digests": 52,
+    "verified_pairs": 26,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "pipefunc-process": {
+    "ac_online_samples": 160,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 5,
+    "model_vectors_checked": 20,
+    "identical_final_digests": 20,
+    "verified_pairs": 10,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "process-check": {
+    "ac_online_samples": 500,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "failed_cells": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": [
+      {
+        "cell": "01-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)",
+          "sampled owned GPU allocation survived the runtime",
+          "owned service processes survived the runtime",
+          "FileNotFoundError: [Errno 2] No such file or directory: '/home/masoud/Documents/jayrun-audits/jayrun/comparison/work/process-check/01-native-process-concurrent-coarse/driver.json'"
+        ]
+      }
+    ]
+  },
+  "public-replay": {
+    "ac_online_samples": 754,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 13,
+    "model_vectors_checked": 52,
+    "identical_final_digests": 52,
+    "verified_pairs": 26,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "recovery-check": {
+    "ac_online_samples": 124,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 2,
+    "model_vectors_checked": 8,
+    "identical_final_digests": 8,
+    "verified_pairs": 4,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "scope-check": {
+    "ac_online_samples": 1428,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "failed_cells": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": [
+      {
+        "cell": "01-parsl-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)",
+          "sampled owned GPU allocation survived the runtime",
+          "owned service processes survived the runtime",
+          "FileNotFoundError: [Errno 2] No such file or directory: '/home/masoud/Documents/jayrun-audits/jayrun/comparison/work/scope-check/01-parsl-process-concurrent-coarse/driver.json'"
+        ]
+      }
+    ]
+  },
+  "trace": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 3,
+    "model_vectors_checked": 6,
+    "identical_final_digests": 6,
+    "verified_pairs": 3,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "trace-default": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "trace-mps": {
+    "ac_online_samples": 64,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "trace-process": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "trace-ray-flush": {
+    "ac_online_samples": 81,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "trace-ray-one-shot": {
+    "ac_online_samples": 83,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 1,
+    "model_vectors_checked": 2,
+    "identical_final_digests": 2,
+    "verified_pairs": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "ungated": {
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "passed_cells": 13,
+    "model_vectors_checked": 52,
+    "identical_final_digests": 52,
+    "verified_pairs": 26,
+    "max_absolute_weight_difference": 0.0,
+    "failed": []
+  },
+  "unscoped-power-control": {
+    "ac_online_samples": 264,
+    "reference_cells": 1,
+    "reference_pairs": 1,
+    "failed_cells": 1,
+    "max_absolute_weight_difference": 0.0,
+    "failed": [
+      {
+        "cell": "01-native-process-concurrent-coarse",
+        "reasons": [
+          "driver failed or timed out (see console log)",
+          "sampled owned GPU allocation survived the runtime",
+          "FileNotFoundError: [Errno 2] No such file or directory: '/home/masoud/Documents/jayrun-audits/jayrun/comparison/work/unscoped-power-control/01-native-process-concurrent-coarse/driver.json'"
+        ]
+      }
+    ]
+  }
+}

@@ -24,6 +24,8 @@ Start with [what Jayrun does](start/overview.md) and [artifacts, configuration a
 
 For a specific task, go directly to [graph-definition resolutions](guides/graphs/resolutions.md), [execution settings](guides/runs/settings.md), or [Engine/runtime correspondence](guides/runtime/correspondence.md).
 
+To compare how Python frameworks schedule work and manage its results, see the [framework architecture guide](framework-comparison.md).
+
 [Public source repository](https://github.com/jayrun-project/jayrun) · [Report an issue](https://github.com/jayrun-project/jayrun/issues)
 
 ```{toctree}
@@ -39,4 +41,5 @@ guides/integration/index
 tutorials/index
 guides/problems/index
 reference/index
+framework-comparison
 ```

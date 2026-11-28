@@ -1,0 +1,23 @@
+{
+  "total_device_kernels": 6592,
+  "attributed_kernels": [
+    1790,
+    2940
+  ],
+  "model_ranges": [
+    128,
+    128
+  ],
+  "devices": 1,
+  "contexts": 1,
+  "streams": 2,
+  "status": "OBSERVED",
+  "busy_ns": [
+    6797719,
+    8940654
+  ],
+  "union_ns": 14433291,
+  "overlap_ns": 1305082,
+  "overlap_percent_of_busy_union": 9.042165089029245,
+  "chronological_model_switches": 1654
+}

@@ -1,0 +1,4 @@
+/.envs
+/data/
+/work/
+__pycache__/

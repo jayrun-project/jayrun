@@ -1,0 +1,16 @@
+{
+  "total_device_kernels": 0,
+  "attributed_kernels": [
+    0,
+    0
+  ],
+  "model_ranges": [
+    108,
+    122
+  ],
+  "devices": 0,
+  "contexts": 0,
+  "streams": 0,
+  "status": "INCONCLUSIVE",
+  "overlap_ns": null
+}

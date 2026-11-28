@@ -1,0 +1,63 @@
+{
+  "observed": "2026-11-28T13:41:17.667935+00:00",
+  "ac_online": true,
+  "battery_status": "Charging",
+  "platform_profile": "balanced",
+  "enforced_limit_mw": 5000,
+  "default_limit_mw": 36000,
+  "measurements": {
+    "measured/01-parsl-process-concurrent-coarse": {
+      "outcome": "PASS",
+      "elapsed_s": 9.57850059,
+      "timed_out": false,
+      "clock_range_mhz": [
+        210,
+        1590
+      ],
+      "max_board_util_percent": 9,
+      "online_samples": null,
+      "total_samples": 62
+    },
+    "scope-check/01-parsl-process-concurrent-coarse": {
+      "outcome": "FAIL",
+      "elapsed_s": 240.02387402000002,
+      "timed_out": true,
+      "clock_range_mhz": [
+        210,
+        210
+      ],
+      "max_board_util_percent": 100,
+      "online_samples": 1403,
+      "total_samples": 1403
+    },
+    "process-check/01-native-process-concurrent-coarse": {
+      "outcome": "FAIL",
+      "elapsed_s": 80.046024312,
+      "timed_out": true,
+      "clock_range_mhz": [
+        210,
+        210
+      ],
+      "max_board_util_percent": 100,
+      "online_samples": 474,
+      "total_samples": 474
+    },
+    "unscoped-power-control/01-native-process-concurrent-coarse": {
+      "outcome": "FAIL",
+      "elapsed_s": 40.018449963,
+      "timed_out": true,
+      "systemd_scope": false,
+      "clock_range_mhz": [
+        210,
+        210
+      ],
+      "observed_enforced_limit_mw": [
+        5000,
+        5000
+      ],
+      "max_board_util_percent": 100,
+      "online_samples": 239,
+      "total_samples": 239
+    }
+  }
+}

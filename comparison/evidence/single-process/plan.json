@@ -1,0 +1,362 @@
+{
+  "jayrun_tree": "1b919f8d726e415a9d945e97e9c9a4b5287cc781",
+  "checkout": "51292a2090bf6145028ee0eddd0efcdf7425c806",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "locks": {
+    "airflow.txt": "f86fef37bfebad5fedda92479160ee2bc01ccc66ea5e3814bec234d9c6418ba5",
+    "compute.txt": "62adcc8aee6a5989ed26d1c4274cceb858092cb3304c54efe2693247ffcd78d7",
+    "dagster.txt": "57e1ab00134473173e9860be78c7b0c9d8644969d1f2dc47fe5c3c548c7ee5f9",
+    "numeric.txt": "08d9e19ea243216ecab8df6dcfa0e8cf854dae5edcbe68e69dc161042eaf4c10",
+    "prefect.txt": "eb9788dab2c4f8a1be81e378a0c5d31d3d78d0593270da2841798a4cd565dc3c"
+  },
+  "require_ac": true,
+  "min_gpu_limit_w": 36.0,
+  "systemd_scope": true,
+  "hardware": {
+    "platform": "Linux-6.8.0-85-generic-x86_64-with-glibc2.39",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "ram_bytes": 16477188096,
+    "logical_cpus": 20,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "platform_profile": "balanced",
+    "cpu0_governor": "powersave",
+    "ac_supplies": [
+      "ADP1"
+    ],
+    "gpu": "NVIDIA GeForce RTX 2050",
+    "uuid": "GPU-a041667c-e846-9e3e-68be-6d222cedbd1d",
+    "driver": "580.178.04",
+    "vram_bytes": 4294967296,
+    "enforced_limit_at_setup_mw": 36000,
+    "default_gpu_limit_mw": 36000
+  },
+  "workload": {
+    "samples": 4096,
+    "validation": 1024,
+    "width": 64,
+    "batch": 64,
+    "epochs": 2,
+    "steps": 128,
+    "device": "cuda",
+    "warm": 1
+  },
+  "order": [
+    [
+      1,
+      "parsl",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      1,
+      "dask",
+      "thread-actors",
+      "sequential",
+      "batch"
+    ],
+    [
+      1,
+      "native",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      1,
+      "dask",
+      "thread-actors",
+      "concurrent",
+      "batch"
+    ],
+    [
+      1,
+      "jayrun",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      1,
+      "jayrun",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      1,
+      "native",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      1,
+      "parsl",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      2,
+      "dask",
+      "thread-actors",
+      "sequential",
+      "batch"
+    ],
+    [
+      2,
+      "parsl",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      2,
+      "native",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      2,
+      "native",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      2,
+      "jayrun",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      2,
+      "dask",
+      "thread-actors",
+      "concurrent",
+      "batch"
+    ],
+    [
+      2,
+      "parsl",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      2,
+      "jayrun",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      3,
+      "jayrun",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      3,
+      "native",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      3,
+      "jayrun",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      3,
+      "parsl",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      3,
+      "parsl",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      3,
+      "native",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      3,
+      "dask",
+      "thread-actors",
+      "concurrent",
+      "batch"
+    ],
+    [
+      3,
+      "dask",
+      "thread-actors",
+      "sequential",
+      "batch"
+    ],
+    [
+      4,
+      "parsl",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      4,
+      "dask",
+      "thread-actors",
+      "sequential",
+      "batch"
+    ],
+    [
+      4,
+      "jayrun",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      4,
+      "parsl",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      4,
+      "dask",
+      "thread-actors",
+      "concurrent",
+      "batch"
+    ],
+    [
+      4,
+      "native",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      4,
+      "jayrun",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      4,
+      "native",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      5,
+      "native",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      5,
+      "parsl",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      5,
+      "dask",
+      "thread-actors",
+      "sequential",
+      "batch"
+    ],
+    [
+      5,
+      "dask",
+      "thread-actors",
+      "concurrent",
+      "batch"
+    ],
+    [
+      5,
+      "jayrun",
+      "primary",
+      "sequential",
+      "batch"
+    ],
+    [
+      5,
+      "jayrun",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      5,
+      "native",
+      "primary",
+      "concurrent",
+      "batch"
+    ],
+    [
+      5,
+      "parsl",
+      "primary",
+      "sequential",
+      "batch"
+    ]
+  ],
+  "seed": 401,
+  "ungated": false,
+  "interval": 0.15,
+  "timeout": 240,
+  "trace": false,
+  "trace_flush_ms": 0,
+  "mps": false,
+  "dataset_sha256": {
+    "train-images-idx3-ubyte": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+    "train-labels-idx1-ubyte": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+    "t10k-images-idx3-ubyte": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+    "t10k-labels-idx1-ubyte": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+  },
+  "dataset_prepare_s": 0.21202739499995005,
+  "code_sha256": "2643656904cc781add92a96a4718e6146c52cb7f8df8d2e36893cd5676d2e356",
+  "created_utc": "2026-11-28T14:41:24.902299+00:00"
+}

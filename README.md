@@ -1,8 +1,8 @@
 # Jayrun
 
-**Build, run, and inspect Python computation graphs with reusable resources and a live dashboard.**
+**An artifact-centric Python framework for resource-aware, concurrent and iterative computation.**
 
-Jayrun is a Python execution framework for pipelines, iterative experiments and application services. Define each step with a synchronous or asynchronous Python method. Jayrun passes artifact values between steps and manages the lifetimes of intermediate results and shared resources.
+Define each step with a synchronous or asynchronous Python method. Jayrun passes artifact values between steps and manages the lifetimes of intermediate results and shared resources.
 
 [![PyPI version](https://img.shields.io/pypi/v/jayrun.svg)](https://pypi.org/project/jayrun/)
 [![Read the Docs](https://readthedocs.org/projects/jayrun/badge/?version=latest)](https://jayrun.readthedocs.io/en/latest/)
@@ -114,6 +114,48 @@ For live work, the dashboard lets you follow running contexts and find recent co
 For indefinite runs, `ContextSettings(max_iterations=None, execution_history_limit=8)` keeps detailed step reports for the latest eight reported iterations. Counts and timings cover the whole run. Use the context's optional `RecordPolicy` to tune values written through `self.context.record()`. [Capacity and retention](https://jayrun.readthedocs.io/en/latest/guides/runs/capacity.html).
 
 To keep diagnostic history beyond an Engine session, pass `Database("execution.sqlite")` from `jayrun.persistence` to `Engine(database=...)`. The Engine owns the database lifecycle. After computation finishes, call `engine.database.flush()` to check that pending history was stored successfully. The [Persistence and Database guide](https://jayrun.readthedocs.io/en/latest/guides/evidence/persistence.html) shows how to write history and read it after the Engine closes. Stored history is separate from application checkpoints and arbitrary artifact storage.
+
+## Framework comparison
+
+“App” means application-managed. “via” identifies an integration. Hosted services are labeled explicitly. [Reviewed versions, sources and qualifications](https://github.com/jayrun-project/jayrun/blob/main/docs/framework-comparison.md)
+
+### Computational architecture
+
+| Framework | Authoring model | Execution model | Composition | Iteration / dynamic work | Data lifetime | Live resources | Validation / preparation |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Jayrun** | Artifact-centric graphs | In-process threads and async tasks | Flow attachment, splits and joins | Iteration, feedback, Controller submissions | Consumed slots released, values republished by operators | Resource lifecycle keyed by type and config | Graph checks, typed contracts, reusable `Submission` |
+| [Apache Airflow](https://github.com/apache/airflow) | DAGs / operators | Task processes or pods | Task groups, TaskFlow calls | Task mapping, bounded group loops | XComs until retry or cleanup | External resource setup and teardown | DAG structure and cycle checks |
+| [Dagster](https://github.com/dagster-io/dagster) | Assets / ops | Single or multiple processes | Asset dependencies, op graphs | Dynamic map and collect | Retention by I/O manager | Per-process setup and teardown | Definitions and run-config checks |
+| [Dask Distributed](https://github.com/dask/distributed) | Task graphs / futures | Worker processes and thread pools | Collections, task keys and futures | Dynamic submission, task mapping | While clients or dependents need keys | Worker plugin lifecycle, actors | Optional graph-layer dependency checks |
+| [Joblib](https://github.com/joblib/joblib) | Delayed calls | Process or thread pools | Caller chains parallel calls | Caller generates calls | Caller-held results | Application-managed | No workflow graph to validate |
+| [Kedro](https://github.com/kedro-org/kedro) | Nodes / named datasets | Sequential, threads or processes | Namespaced pipelines | App loops inside nodes | Release eligible values after last use | Application-managed via hooks | Cycle and duplicate-output checks |
+| [Luigi](https://github.com/spotify/luigi) | Tasks / targets | Inline or child processes | Required tasks, wrapper tasks | Yield required tasks | Target-defined retention | Application-managed | Dependency checks during traversal |
+| [Metaflow](https://github.com/Netflix/metaflow) | Step-based flows | Step task processes | Branches and joins | Foreach, single-step recursion | Task artifacts outlive runs | Application-managed per task | Pre-run flow graph linting |
+| [Parsl](https://github.com/Parsl/parsl) | Python / shell apps | Thread pool or worker processes | App and file futures | Dynamic submissions, join apps | Future-held results, app-managed files | Application-managed on workers | Executor configuration checks |
+| [pipefunc](https://github.com/pipefunc/pipefunc) | Named function pipelines | Direct calls or map executors | Nested functions, joined pipelines | Map or reduce array axes | Caller-held or retained for resume | Application-managed | Map axes, defaults, optional type checks |
+| [Prefect](https://github.com/PrefectHQ/prefect) | Flows / tasks | Thread or process task runners | Nested flows, task futures | Python control flow, task mapping | Run-scoped or persisted results | Application-managed | Flow parameter validation |
+| [Ray Core](https://github.com/ray-project/ray) | Remote tasks / actors | Task and actor processes | Object references, actor handles | Nested task submission | Distributed reference counting | Managed actor lifetimes | Compiled actor graphs (beta) |
+
+### Operational capabilities
+
+| Framework | Capacity / GPU scheduling | Remote execution | Cluster management | Live dashboard | Run controls | Persistence / recovery | Schedules / triggers |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Jayrun** | Worker limits, declared device leases | Native dispatch and ownership transfer (app transport) | App-managed peers | Built-in engine dashboard | Pause, resume, stop, abort | SQLite history, iteration-boundary snapshots | Event-driven Controllers, app timers |
+| [Apache Airflow](https://github.com/apache/airflow) | Pool slots, pod GPU requests | via Celery / Kubernetes providers | External workers or Kubernetes cluster | Airflow web UI | Fail an active DAG run | Task history, task retries | Timetables, asset events |
+| [Dagster](https://github.com/dagster-io/dagster) | Run limits, concurrency pools | via Kubernetes / Celery | External or hosted Dagster+ Serverless | Dagster webserver | Terminate active runs | Run history, reload prior outputs | Schedules, sensors, asset automation |
+| [Dask Distributed](https://github.com/dask/distributed) | Named worker resources (e.g. GPU) | Tasks and actors on remote workers | Cluster managers, adaptive scaling | Scheduler dashboard (Bokeh) | Cancel futures, restart workers | Recompute from surviving inputs | App or external scheduler |
+| [Joblib](https://github.com/joblib/joblib) | Worker count, resources via Dask | via Dask backend | via Dask cluster manager | via Dask dashboard | Close result generator (backend abort) | Optional function-result cache | App or external scheduler |
+| [Kedro](https://github.com/kedro-org/kedro) | Runner limits, app-selected GPU | via Airflow deployment | Deployment provisions workers | Not bundled | Deployment-managed | Rerun from persisted datasets | via Airflow schedules |
+| [Luigi](https://github.com/spotify/luigi) | Worker slots, named resources | Networked workers, Spark integration | Externally provisioned workers | Central scheduler visualizer | App-handled task messages | Recheck completed output targets | External scheduler |
+| [Metaflow](https://github.com/Netflix/metaflow) | Backend CPU / GPU requests | via AWS Batch / Kubernetes | External compute backend | Separately deployed Metaflow UI | Terminate via Argo or Batch | Resume using completed task artifacts | Backend schedules, Argo events |
+| [Parsl](https://github.com/Parsl/parsl) | Worker slots, accelerator pinning | Executor workers on remote nodes | Provider block allocation and scaling | Optional parsl-visualize | No per-app cancellation | Checkpoints for memoized app results | App or external scheduler |
+| [pipefunc](https://github.com/pipefunc/pipefunc) | Per-function executor resource requests | via Slurm executor | External batch scheduler | Not bundled | Cancel async map | Resume saved map elements | App or external scheduler |
+| [Prefect](https://github.com/PrefectHQ/prefect) | Runner limits, concurrency slots | Work-pool deployments, task workers | External or hosted Prefect Managed | Prefect server UI | Cooperative pause, resume, cancel | Run history, persisted result reuse | Schedules, event automations |
+| [Ray Core](https://github.com/ray-project/ray) | Logical CPUs / fractional GPUs | Cluster tasks and actors | Cluster launcher and autoscaler | Optional Ray Dashboard | Cancel tasks, kill actors | Rebuild eligible outputs, restart actors | via KubeRay RayCronJob |
+
+## GPU training benchmark
+
+The study trains two MNIST models on one GPU, sequentially and concurrently, with native Python/PyTorch as the baseline for the 12 frameworks. It includes the implementations, numerical checks, timing and memory measurements, and individual GPU traces. [Benchmark and reproduction instructions](https://github.com/jayrun-project/jayrun/blob/main/comparison/README.md)
 
 ## Tutorials
 

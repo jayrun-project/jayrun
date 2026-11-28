@@ -6,13 +6,14 @@ import ast
 import email
 import hashlib
 import json
-from pathlib import Path
+from io import BytesIO
+from pathlib import Path, PurePosixPath
 import shutil
 import tarfile
 import tomllib
 import zipfile
 
-FOLDERS = {'jayrun', 'docs', 'tutorials', '.github'}
+FOLDERS = {'jayrun', 'docs', 'tutorials', '.github', 'comparison'}
 FILES = {'.gitignore', '.readthedocs.yaml', 'LICENSE', 'NOTICE', 'pyproject.toml',
          'README.md', 'MANIFEST.in', 'CHANGELOG.md'}
 GENERATED = {'.git', '__pycache__', '.ipynb_checkpoints', '_build', 'build', 'dist', 'graphify-out'}
@@ -23,11 +24,55 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
+WEIGHT_SUFFIXES = {'.pt', '.pth', '.ckpt', '.safetensors', '.npz', '.npy'}
+
+
+def check_evidence_archive(archive: zipfile.ZipFile) -> None:
+    for entry in archive.infolist():
+        path = PurePosixPath(entry.filename)
+        require(not path.is_absolute() and '..' not in path.parts
+                and WEIGHT_SUFFIXES.isdisjoint(suffix.lower() for suffix in path.suffixes),
+                f'Invalid comparison evidence member: {entry.filename}')
+        if path.suffix.lower() == '.zip':
+            with zipfile.ZipFile(BytesIO(archive.read(entry))) as nested:
+                check_evidence_archive(nested)
+
+
+def comparison_files(root: Path) -> list[Path]:
+    folder = root / 'comparison'
+    if not folder.is_dir():
+        return []
+    manifest = folder / 'PUBLIC_FILES.txt'
+    require(not folder.is_symlink() and not manifest.is_symlink(), 'Linked comparison inventory')
+    names = manifest.read_text().splitlines()
+    require(names == sorted(set(names)), 'Invalid comparison public inventory')
+    files = [manifest]
+    for name in names:
+        relative = Path(name)
+        require(relative.parts and not relative.is_absolute() and '..' not in relative.parts
+                and name == relative.as_posix() and name != manifest.name,
+                f'Invalid comparison path: {name}')
+        require(relative.parts[0] not in {'.envs', '.runtime', 'data', 'work', 'results', 'checkpoints'},
+                f'Private comparison path: {name}')
+        require(WEIGHT_SUFFIXES.isdisjoint(suffix.lower() for suffix in relative.suffixes),
+                f'Comparison weight or array file: {name}')
+        path = folder / relative
+        require(path.is_file() and path.resolve() == folder.resolve() / relative,
+                f'Missing or linked comparison file: {name}')
+        if path.suffix.lower() == '.zip':
+            with zipfile.ZipFile(path) as archive:
+                check_evidence_archive(archive)
+        files.append(path)
+    return files
+
+
 def source_files(root: Path) -> list[Path]:
-    return sorted(p for name in FOLDERS | FILES for p in
-                  ((root / name).rglob('*') if (root / name).is_dir() else [root / name])
-                  if p.is_file() and not any(part in GENERATED or part.endswith('.egg-info')
-                                             for part in p.relative_to(root).parts))
+    ordinary = (FOLDERS - {'comparison'}) | FILES
+    files = [p for name in ordinary for p in
+             ((root / name).rglob('*') if (root / name).is_dir() else [root / name])
+             if p.is_file() and not any(part in GENERATED or part.endswith('.egg-info')
+                                        for part in p.relative_to(root).parts)]
+    return sorted(files + comparison_files(root))
 
 
 def check_tree(root: Path) -> dict[str, str]:
@@ -53,6 +98,13 @@ def check_tree(root: Path) -> dict[str, str]:
             digest = value['sha256'] if isinstance(value, dict) else value
             require(hashlib.sha256((path.parent / name).read_bytes()).hexdigest() == digest, f'Stale asset: {name}')
     files = source_files(root)
+    folder = root / 'comparison'
+    expected = {p for p in files if p.is_relative_to(folder)}
+    for path in folder.rglob('*'):
+        if '__pycache__' in path.relative_to(folder).parts:
+            continue
+        if path.is_file() or path.is_symlink():
+            require(path in expected, f'Unlisted public comparison file: {path.relative_to(folder)}')
     for p in files:
         require(not p.is_symlink(), f'Public symlink: {p}')
         require(p.suffix not in {'.pyc', '.sqlite', '.whl'} and p.name != '.env', f'Unexpected asset: {p}')
@@ -62,10 +114,8 @@ def check_tree(root: Path) -> dict[str, str]:
 def export_tree(root: Path, destination: Path) -> None:
     require(not destination.exists() or not any(destination.iterdir()), 'Export destination must be empty')
     files = source_files(root)
-    require(not destination.is_relative_to(root / 'jayrun') and
-            not destination.is_relative_to(root / 'docs') and
-            not destination.is_relative_to(root / 'tutorials') and
-            not destination.is_relative_to(root / '.github'), 'Export cannot be inside a public source folder')
+    require(not any(destination.is_relative_to(root / name) for name in FOLDERS),
+            'Export cannot be inside a public source folder')
     for p in files:
         require(not p.is_symlink(), f'Public symlink: {p}')
         target = destination / p.relative_to(root)

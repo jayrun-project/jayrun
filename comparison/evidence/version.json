@@ -1,0 +1,23 @@
+{
+  "version": "0.4.0",
+  "benchmark_checkout": "51292a2090bf6145028ee0eddd0efcdf7425c806",
+  "package_git_tree": "1b919f8d726e415a9d945e97e9c9a4b5287cc781",
+  "release": "https://github.com/jayrun-project/jayrun/releases/tag/v0.4.0",
+  "tag_commit": "f5e43b068d9b275d8c8f34dafdd1ca92c94a4a61",
+  "pypi": "https://pypi.org/project/jayrun/0.4.0/",
+  "package_files": 241,
+  "package_files_digest": "b813020f3fd3d09e38d890e56007ab2b2609f15c374b9a8c6032211585062f4d",
+  "digest_format": "SHA-256 of UTF-8 lines sorted by path: file_sha256, two spaces, jayrun/... path, LF",
+  "artifacts": {
+    "jayrun-0.4.0-py3-none-any.whl": {
+      "sha256": "dc1c441727cdb596ab089e78521a401e13063196faf31557f3a7fd728762361b",
+      "url": "https://files.pythonhosted.org/packages/6a/0f/3c5827d15da89c9d2d055e7c50b11592c1b7631963b927c2a1b1254dd051/jayrun-0.4.0-py3-none-any.whl",
+      "package_files_identical": 241
+    },
+    "jayrun-0.4.0.tar.gz": {
+      "sha256": "ee31bb0c6d89b14fc520152d553b3c131b3e6f2e7d29cac370ca0d52a7075b01",
+      "url": "https://files.pythonhosted.org/packages/8f/63/66ffacab733891e5f33c35c65eefbad1586de22fea1d13859d7d5c0e401e/jayrun-0.4.0.tar.gz",
+      "package_files_identical": 241
+    }
+  }
+}

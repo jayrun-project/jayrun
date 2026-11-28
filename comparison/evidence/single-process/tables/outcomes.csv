@@ -1,0 +1,9 @@
+framework,variant,mode,granularity,planned,passed,failed
+dask,thread-actors,concurrent,batch,5,5,0
+dask,thread-actors,sequential,batch,5,5,0
+jayrun,primary,concurrent,batch,5,5,0
+jayrun,primary,sequential,batch,5,5,0
+native,primary,concurrent,batch,5,5,0
+native,primary,sequential,batch,5,5,0
+parsl,primary,concurrent,batch,5,5,0
+parsl,primary,sequential,batch,5,5,0

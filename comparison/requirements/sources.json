@@ -1,0 +1,247 @@
+{
+  "retrieved_utc": "2026-11-28T11:10:00.774970+00:00",
+  "frameworks": {
+    "ray": {
+      "distribution": "ray",
+      "version": "2.60.1",
+      "pypi": "https://pypi.org/project/ray/2.60.1/",
+      "distribution_url": "https://files.pythonhosted.org/packages/83/b3/14ad82b0613196f9a5f905d0831d7cb3090971a1cec01e976f95c6b401fa/ray-2.60.1-cp313-cp313-manylinux2014_x86_64.whl",
+      "distribution_sha256": "6d06ad245435e2099a378d0ceadb449f0a38d20c1e4d40eb2f7ff80baf3c09eb",
+      "published": "2026-11-23T18:34:36.793879Z",
+      "source_file": "ray/remote_function.py",
+      "source_sha256": "ba5601f15da4bca1d5965faf7baaec085a2d786021ae887c7530024bd234d940",
+      "project_urls": {
+        "Homepage": "https://github.com/ray-project/ray"
+      },
+      "docs": [
+        "https://docs.ray.io/en/latest/ray-core/scheduling/accelerators.html",
+        "https://docs.ray.io/en/latest/ray-core/actors.html",
+        "https://docs.ray.io/en/latest/ray-core/objects.html"
+      ]
+    },
+    "dask": {
+      "distribution": "distributed",
+      "version": "2026.11.0",
+      "pypi": "https://pypi.org/project/distributed/2026.11.0/",
+      "distribution_url": "https://files.pythonhosted.org/packages/3c/89/f0187ec46584233b641ffc5eab3973c96fca72acc6a8f1682cc0b1ee6223/distributed-2026.11.0.tar.gz",
+      "distribution_sha256": "dd8579b110e4ad96347a3370aa4dcc253250e4887b49d09cdbff1c4f588a7589",
+      "published": "2026-11-23T14:58:18.610692Z",
+      "source_file": "distributed/actor.py",
+      "source_sha256": "f40a14a2dffb77120890d934c98bab4b1fb7407f48c82d109285b28598d0a9d6",
+      "project_urls": {
+        "Homepage": "https://distributed.dask.org",
+        "Source": "https://github.com/dask/distributed"
+      },
+      "docs": [
+        "https://distributed.dask.org/en/stable/resources.html",
+        "https://distributed.dask.org/en/stable/actors.html",
+        "https://distributed.dask.org/en/stable/resilience.html"
+      ]
+    },
+    "pipefunc": {
+      "distribution": "pipefunc",
+      "version": "0.93.2",
+      "pypi": "https://pypi.org/project/pipefunc/0.93.2/",
+      "distribution_url": "https://files.pythonhosted.org/packages/70/ea/bfd076ffdd5947c0542f093374ed6a2fc8b41b4f3bb202b47a5338c5582b/pipefunc-0.93.2.tar.gz",
+      "distribution_sha256": "4dd295b8e330fc9e593d43596cb2563c13a9fde76e531f05916d3e8fe296861a",
+      "published": "2026-09-21T19:03:52.847765Z",
+      "source_file": "pipefunc/_pipefunc.py",
+      "source_sha256": "08aa001fe1f2f7ffcc967da32fa3cf06ab0de46d4f1979e00ceb0bf7629209d7",
+      "project_urls": {
+        "documentation": "https://pipefunc.readthedocs.io/",
+        "homepage": "https://pipefunc.readthedocs.io/",
+        "repository": "https://github.com/pipefunc/pipefunc"
+      },
+      "docs": [
+        "https://pipefunc.readthedocs.io/en/latest/",
+        "https://pipefunc.readthedocs.io/en/latest/concepts/overhead-and-efficiency/"
+      ]
+    },
+    "parsl": {
+      "distribution": "parsl",
+      "version": "2026.11.23",
+      "pypi": "https://pypi.org/project/parsl/2026.11.23/",
+      "distribution_url": "https://files.pythonhosted.org/packages/f1/95/8d0f725f876e9033d6a4b16b0214f02268abb28e942e82faf1c8bd35357e/parsl-2026.11.23.tar.gz",
+      "distribution_sha256": "bcc9d56e93aef485ca60a0b11e3b06480892d2b634a683ee3459688d094b9199",
+      "published": "2026-11-23T22:42:39.783606Z",
+      "source_file": "parsl/dataflow/dflow.py",
+      "source_sha256": "a15f8d2752c804d875b0cbd6b5926588eeeda4cb70a93c926122108f01eac69b",
+      "project_urls": {
+        "Download": "https://github.com/Parsl/parsl/archive/2026.11.23.tar.gz",
+        "Homepage": "https://github.com/Parsl/parsl"
+      },
+      "docs": [
+        "https://parsl.readthedocs.io/en/stable/userguide/configuration/executors/",
+        "https://parsl.readthedocs.io/en/stable/userguide/workflows/checkpoints.html"
+      ]
+    },
+    "prefect": {
+      "distribution": "prefect",
+      "version": "3.9.5",
+      "pypi": "https://pypi.org/project/prefect/3.9.5/",
+      "distribution_url": "https://files.pythonhosted.org/packages/7c/67/2dfceae804a061778ef24030d3aeeee171632194de0a07c14e453ce9e0a6/prefect-3.9.5.tar.gz",
+      "distribution_sha256": "410fe6a4c9500546daf2f747796849951a965dbb931a1e08626cd725ffa0d5ab",
+      "published": "2026-11-24T21:48:55.456624Z",
+      "source_file": "prefect/task_runners.py",
+      "source_sha256": "1e5061e67dd78b8c4d9ad2c9a696143b07e100cad33a206614451e2307616acd",
+      "project_urls": {
+        "Changelog": "https://github.com/PrefectHQ/prefect/releases",
+        "Documentation": "https://www.prefect.io/docs",
+        "Source": "https://github.com/PrefectHQ/prefect",
+        "Tracker": "https://github.com/PrefectHQ/prefect/issues"
+      },
+      "docs": [
+        "https://docs.prefect.io/v3/concepts/task-runners",
+        "https://docs.prefect.io/v3/concepts/states",
+        "https://docs.prefect.io/v3/concepts/deployments"
+      ]
+    },
+    "dagster": {
+      "distribution": "dagster",
+      "version": "1.13.31",
+      "pypi": "https://pypi.org/project/dagster/1.13.31/",
+      "distribution_url": "https://files.pythonhosted.org/packages/de/2f/9d18a827716614cd2012a596b467ef8ba9fd7f93ae78f979551294dfa142/dagster-1.13.31.tar.gz",
+      "distribution_sha256": "1fd4c66a915226aa2e3ae4981a1abb2913c5162a966193f1ddeaa44e4429e9ec",
+      "published": "2026-11-19T21:42:26.585284Z",
+      "source_file": "dagster/_core/executor/multiprocess.py",
+      "source_sha256": "047012a8d67b1913c57694c76c55ff75a5af8977f9e0217f080e99e87fe9c039",
+      "project_urls": {
+        "Blog": "https://dagster.io/blog",
+        "Changelog": "https://github.com/dagster-io/dagster/releases",
+        "Documentation": "https://docs.dagster.io",
+        "GitHub": "https://github.com/dagster-io/dagster",
+        "Homepage": "https://dagster.io",
+        "Issue Tracker": "https://github.com/dagster-io/dagster/issues",
+        "Newsletter": "https://dagster.io/newsletter-signup",
+        "Slack": "https://dagster.io/slack",
+        "Twitter": "https://twitter.com/dagster",
+        "YouTube": "https://www.youtube.com/@dagsterio"
+      },
+      "docs": [
+        "https://docs.dagster.io/guides/operate/run-executors",
+        "https://docs.dagster.io/guides/build/io-managers"
+      ]
+    },
+    "kedro": {
+      "distribution": "kedro",
+      "version": "1.8.0",
+      "pypi": "https://pypi.org/project/kedro/1.8.0/",
+      "distribution_url": "https://files.pythonhosted.org/packages/c6/64/fe2f75ef94fa63b2bee1520febc4df8219cab282d0747388a4e728a109e2/kedro-1.8.0.tar.gz",
+      "distribution_sha256": "e732a8f98e671be0dedfc047d309c8f3e1b745788a1b9f34d0d2721ef2cef2f0",
+      "published": "2026-11-09T12:36:04.010283Z",
+      "source_file": "kedro/runner/parallel_runner.py",
+      "source_sha256": "d32764871ca48a96588cf118106bcbe2a7673ff0ef387e188a989d2da47382a7",
+      "project_urls": {
+        "Documentation": "https://docs.kedro.org",
+        "Homepage": "https://kedro.org",
+        "Source": "https://github.com/kedro-org/kedro",
+        "Tracker": "https://github.com/kedro-org/kedro/issues"
+      },
+      "docs": [
+        "https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/",
+        "https://docs.kedro.org/en/1.8.0/catalog-data/data_catalog/"
+      ]
+    },
+    "metaflow": {
+      "distribution": "metaflow",
+      "version": "2.19.41",
+      "pypi": "https://pypi.org/project/metaflow/2.19.41/",
+      "distribution_url": "https://files.pythonhosted.org/packages/af/10/43640c4cf2f9029134d1bfc17bd8c860c2cc1439babad370c29cf7a205f2/metaflow-2.19.41.tar.gz",
+      "distribution_sha256": "db876d92d9d5b5e35435bebb8ceb879cda8af3f083455bd77cad43c214978d50",
+      "published": "2026-11-06T18:56:13.301504Z",
+      "source_file": "metaflow/runtime.py",
+      "source_sha256": "17f5355a93c61bd4219638fe9ca83da4dfae21d6daec99b85123cda77641a5bf",
+      "project_urls": {
+        "Documentation": "https://docs.metaflow.org",
+        "Issues": "https://github.com/Netflix/metaflow/issues",
+        "Source": "https://github.com/Netflix/metaflow"
+      },
+      "docs": [
+        "https://docs.metaflow.org/metaflow/basics",
+        "https://docs.metaflow.org/scaling/remote-tasks/introduction"
+      ]
+    },
+    "luigi": {
+      "distribution": "luigi",
+      "version": "3.8.1",
+      "pypi": "https://pypi.org/project/luigi/3.8.1/",
+      "distribution_url": "https://files.pythonhosted.org/packages/ea/b1/7f3f0fed25ce71c0691336b1695d42794fdbc2ef6476f4d40198a67cc592/luigi-3.8.1.tar.gz",
+      "distribution_sha256": "2fa5eb5d3474e495de09bd964f502936c08f8b1eb6e0f3ca3c8a69116c38d0c3",
+      "published": "2026-05-07T13:32:20.442529Z",
+      "source_file": "luigi/worker.py",
+      "source_sha256": "7ea60cdb13bf1275244faadebf4345047e3d1e2a29af8fde783da03e646436c4",
+      "project_urls": {
+        "Homepage": "https://github.com/spotify/luigi"
+      },
+      "docs": [
+        "https://luigi.readthedocs.io/en/stable/tasks.html",
+        "https://luigi.readthedocs.io/en/stable/configuration.html",
+        "https://luigi.readthedocs.io/en/stable/central_scheduler.html"
+      ]
+    },
+    "airflow": {
+      "distribution": "apache-airflow-core",
+      "version": "3.4.0",
+      "pypi": "https://pypi.org/project/apache-airflow-core/3.4.0/",
+      "distribution_url": "https://files.pythonhosted.org/packages/a0/e7/920d67ae32a7b2cb45786c3ab7c11c431eb5be53813e10aeecbe9c357da5/apache_airflow_core-3.4.0.tar.gz",
+      "distribution_sha256": "2779881392fb4915b370f58a003d4375e92acbeb0167b0ef8208869e7e255ec4",
+      "published": "2026-11-06T11:54:19.207431Z",
+      "source_file": "airflow/executors/local_executor.py",
+      "source_sha256": "bd9e947ec2724e994b7cec4ed278358f6b6077cf3e91624233ad1cce05b5fddb",
+      "project_urls": {
+        "Bluesky": "https://bsky.app/profile/apache-airflow.bsky.social",
+        "Bug Tracker": "https://github.com/apache/airflow/issues",
+        "Documentation": "https://airflow.apache.org/docs/",
+        "Downloads": "https://archive.apache.org/dist/airflow/",
+        "Homepage": "https://airflow.apache.org/",
+        "LinkedIn": "https://www.linkedin.com/company/apache-airflow/",
+        "Mastodon": "https://fosstodon.org/@airflow",
+        "Release Notes": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html",
+        "Slack Chat": "https://s.apache.org/airflow-slack",
+        "Source Code": "https://github.com/apache/airflow",
+        "YouTube": "https://www.youtube.com/channel/UCSXwxpWZQ7XZ1WL3wqevChA/"
+      },
+      "docs": [
+        "https://airflow.apache.org/docs/apache-airflow/stable/start.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/local.html",
+        "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html"
+      ]
+    },
+    "joblib": {
+      "distribution": "joblib",
+      "version": "1.6.0",
+      "pypi": "https://pypi.org/project/joblib/1.6.0/",
+      "distribution_url": "https://files.pythonhosted.org/packages/d5/1d/537ab090f302b838943a1b56497dd53059b9a9b46a074936470173a2e207/joblib-1.6.0.tar.gz",
+      "distribution_sha256": "2ccc96785b12046c08fd6d55839c12857831b54a3c1673ffadd2f04bfc4eda03",
+      "published": "2026-08-31T09:39:04.122416Z",
+      "source_file": "joblib/parallel.py",
+      "source_sha256": "431586528ca1a069cd96a960f10c424a82bedb1a7eacd3c239e9165611a2e44f",
+      "project_urls": {
+        "Homepage": "https://joblib.readthedocs.io",
+        "Source": "https://github.com/joblib/joblib"
+      },
+      "docs": [
+        "https://joblib.readthedocs.io/en/stable/user_guide/parallel.html",
+        "https://joblib.readthedocs.io/en/stable/user_guide/memory.html"
+      ]
+    },
+    "native": {
+      "python": "3.13.5",
+      "torch": "2.9.0+cu130",
+      "source": "https://github.com/pytorch/pytorch/tree/v2.9.0",
+      "wheel_sha256": "92a92db6cde38d05220c1f7de91ceacff020546386c5b7a0a268dcaae17b5c18",
+      "docs": [
+        "https://docs.pytorch.org/docs/2.9/notes/cuda.html",
+        "https://docs.python.org/3.13/library/concurrent.futures.html"
+      ]
+    },
+    "jayrun": {
+      "version": "0.4.0",
+      "source": "https://github.com/jayrun-project/jayrun/tree/v0.4.0",
+      "local_production_tree": "1b919f8d726e415a9d945e97e9c9a4b5287cc781",
+      "docs": [
+        "https://jayrun.readthedocs.io/en/stable/"
+      ]
+    }
+  }
+}

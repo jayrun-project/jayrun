@@ -1,0 +1,94 @@
+{
+  "purpose": "Functional checks from a clean Linux export. These runs are excluded from all timing and memory estimates.",
+  "runtime_dependencies": "Five preinstalled isolated environments; every effective distribution matched its public lock and passed pip check. The compressed MNIST files were reverified locally.",
+  "device": "NVIDIA GeForce RTX 2050, AC connected, 36 W minimum enforced power ceiling, dedicated systemd scope for each GPU runtime",
+  "gpu_checks": {
+    "passed": 34,
+    "verified_fits": 136,
+    "coarse_primary_sequential_and_concurrent_frameworks": [
+      "airflow",
+      "dagster",
+      "dask",
+      "jayrun",
+      "joblib",
+      "kedro",
+      "luigi",
+      "metaflow",
+      "native",
+      "parsl",
+      "pipefunc",
+      "prefect",
+      "ray"
+    ],
+    "per_update_concurrent": [
+      "dask",
+      "jayrun",
+      "native",
+      "parsl",
+      "ray"
+    ],
+    "per_update_sequential": [
+      "jayrun",
+      "native"
+    ],
+    "additional": "Native two-process concurrent coarse control"
+  },
+  "cpu_checks": {
+    "framework": "Jayrun",
+    "granularity": "batch",
+    "modes": [
+      "sequential",
+      "concurrent"
+    ],
+    "samples": 1024,
+    "validation": 256,
+    "verified_fits": 8
+  },
+  "csv_verification": {
+    "description": "Two additional full-size Jayrun GPU runtimes, sequential and concurrent, checked the optional CSV hash and loss fields against the original native GPU reference. Both initial and final digests, validation losses and physical GPU UUID matched.",
+    "verified_fits": 8,
+    "models": {
+      "linear": {
+        "initial_sha256": "80612437e87054d20f2cc25abcbf02aae15d179cb22fa95765b1975244846149",
+        "final_sha256": "2c0fde4690d33cfe0edfa44078396574b9bd1a4d10f6d71baaac62df9496cb6b",
+        "validation_loss": 0.4217151701450348
+      },
+      "mlp": {
+        "initial_sha256": "ad22f79b856f4a2d494a93f75bda5acaa36169343834849372c4095517532df0",
+        "final_sha256": "b9c8cbb1c61f9b1b8c125edb77e7929f2d3f0c686333fa33f439ce323a2ea894",
+        "validation_loss": 0.38107752799987793
+      }
+    }
+  },
+  "adapter_and_workload_sha256": {
+    "implementations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "implementations/airflow_app.py": "527fde4b07c033ee2a6b01db31e595b391c507875ed1ee1eaa91260577d8f534",
+    "implementations/airflow_dag.py": "f7662e9f74ebd65ff444721c9a27bc59cdbfbe19ff388e33093c7a2039187f9d",
+    "implementations/dagster_app.py": "dc3e9e0db64d7b2a1b67191b92470e036d756d9a544590fd2c1987536f34f786",
+    "implementations/dask_app.py": "5e2e353d634619eacd2724abd7728adcd4ac1553fb3bc32b04c4f9fedb0f3f02",
+    "implementations/jayrun_app.py": "7e30ee1686f4a46ef47ee1292135e95624140064f8a09c4759dd621147e81e30",
+    "implementations/jayrun_batch.py": "3e06bdeb5b9c2c26d5405b7951979d384fac680e293dcb25522a8adfc66e2fa4",
+    "implementations/jayrun_coarse.py": "dd4dbfdab307b7e75de26f5e681361c26d8c3c786e8d3cb339f61c317b250e47",
+    "implementations/joblib_app.py": "144e9db7ed87c854c15d98e367f8594d32fc6453c810862dd6f919e480dacfd7",
+    "implementations/kedro_app.py": "e31cc0040478caa43c6c9d29f765f91f0b5d74b0b3110520c4928bd156715663",
+    "implementations/luigi_app.py": "5ff306cf53bd3d7a46cfc9eea83c484d40159b7c3b5aa8fc1160839dcde3631c",
+    "implementations/metaflow_app.py": "f9a08634db78e1c0c2c90938b77d86ad84e75151427fa8320e9c70d2321e47f5",
+    "implementations/metaflow_flow.py": "fb43ee814620a3d0363908e540a793266ca50a89115fb5b29595c7e9077aa0d5",
+    "implementations/native.py": "bbd18c7d958e28bdc17d9b885b3f9910fae209b5918e6a08ab6018d602283e5a",
+    "implementations/native_batch.py": "c8a73089628863fd2095638abcecc2f1c9fe02240d6caa70056b2a0f690b57c8",
+    "implementations/parsl_app.py": "5553dc7161c5e11357f7b6c07aa14d3ac337e052656ed0c679f7835a3fa72b19",
+    "implementations/pipefunc_app.py": "ef4e3b28e94165af36de8737664b0f565d234d8d7b1d38d9d2afa2608d78caa7",
+    "implementations/prefect_app.py": "126b7da2c5909b4e24e1f1a864a4c42dd4311427d4eb7fb39154bd45efa088c6",
+    "implementations/ray_app.py": "4664f3376acdb0e375c23ca31f1864ee1d5234f0822ecabf57a47d92575e2809",
+    "common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common/dataset.py": "fbc24e4ad549bfd034a2a4939a64d72d68c7ed6f43f1e5caa72f10b1f945c967",
+    "common/jobs.py": "66a7900cb839b2b7730807169919d039755bbd940c6094338c8ffbb39ee6a805",
+    "common/measurement.py": "ef14b8d9a49ca2877f9e357b828fc3d342e83174255e0e1b0b99fcf6f42505d8",
+    "common/training.py": "f32cff85e8b08f5243c4c8ceba055beea039dc86ba6ffda5dfc4bd7163d50507",
+    "common/verify.py": "e884456025be8fae79bfefb57624188832b674f638c12ecdc357e5b96d7a7c5a",
+    "models.py": "954c33f6858bb844e05a00b0201dc0cf924db2d52d13dd81bcac24cce3fecd2b",
+    "worker.py": "97b82a54f73adf1b468aeedd7b9e6512adbbd3b560241d39cd16dc70a48c1e35"
+  },
+  "launcher_sha256_during_matrix": "b5046def4bdf45fb3b6272c77d5071d21ee87dc2a29eb156df3a939acb5f39bb",
+  "launcher_sha256_with_csv_digests": "c47e648134ddd61ffa288d3c35a75b70540121c71a48f55edc61047abfda2256"
+}
