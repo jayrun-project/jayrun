@@ -105,7 +105,7 @@ The quick start sends `source` through `Scale` to produce `result`. To save the 
 
 To inspect a declaration before running it, use `graph.plot.save("graph.html")`. [Explore the interactive split-and-join example](https://jayrun.readthedocs.io/en/latest/guides/visualization/graphs.html).
 
-For live work, the dashboard lets you follow running contexts and find recent completions.
+To follow running contexts and recent completions, submit the dashboard graph from `jayrun.dashboard` with `Controller()` authority.
 
 [![Jayrun dashboard listing running and paused contexts with graph versions, progress and iteration counts](https://raw.githubusercontent.com/jayrun-project/jayrun/main/docs/_static/screenshots/dashboard.png)](https://jayrun.readthedocs.io/en/latest/guides/visualization/dashboard.html)
 
@@ -123,7 +123,7 @@ To keep diagnostic history beyond an Engine session, pass `Database("execution.s
 
 | Framework | Authoring model | Execution model | Composition | Iteration / dynamic work | Data lifetime | Live resources | Validation / preparation |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Jayrun** | Artifact-centric&nbsp;graphs | In-process threads&nbsp;and&nbsp;async&nbsp;tasks | Flow&nbsp;attachment, splits&nbsp;and&nbsp;joins | Iteration, feedback, Controller&nbsp;submissions | Consumed&nbsp;slots&nbsp;released, values republished by operators | Resource&nbsp;lifecycle&nbsp;keyed by type and config | Graph&nbsp;checks,&nbsp;typed&nbsp;contracts, reusable `Submission` |
+| **Jayrun** | Artifact-centric&nbsp;graphs | In-process threads&nbsp;and&nbsp;async&nbsp;tasks | Flow&nbsp;attachment, splits&nbsp;and&nbsp;joins | Step repeats, graph iteration, feedback, Controller&nbsp;submissions | Consumed&nbsp;slots&nbsp;released, operators can republish values | Reuse by type, effective&nbsp;config and parallel-safety mode | Graph validation, declared&nbsp;artifact&nbsp;contracts, reusable `Submission` |
 | [Apache Airflow](https://github.com/apache/airflow) | DAGs / operators | Task processes or pods | Task groups, TaskFlow calls | Task mapping, bounded group loops | XComs until retry or cleanup | External resource setup and teardown | DAG structure and cycle checks |
 | [Dagster](https://github.com/dagster-io/dagster) | Assets / ops | Single or multiple processes | Asset dependencies, op graphs | Dynamic map and collect | Retention by I/O manager | Per-process setup and teardown | Definitions and run-config checks |
 | [Dask&nbsp;Distributed](https://github.com/dask/distributed) | Task graphs / futures | Worker processes and thread pools | Collections, task keys and futures | Dynamic submission, task mapping | While clients or dependents need keys | Worker plugin lifecycle, actors | Optional graph-layer dependency checks |
@@ -140,7 +140,7 @@ To keep diagnostic history beyond an Engine session, pass `Database("execution.s
 
 | Framework | Capacity / GPU scheduling | Remote execution | Cluster management | Live dashboard | Run controls | Persistence / recovery | Schedules / triggers |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **Jayrun** | Worker limits, declared&nbsp;device&nbsp;leases | Native dispatch&nbsp;and&nbsp;ownership&nbsp;transfer (app transport) | App-managed&nbsp;peers | Built-in&nbsp;engine&nbsp;dashboard | Pause,&nbsp;resume,&nbsp;stop,&nbsp;abort | SQLite history, iteration-boundary&nbsp;snapshots | Event-driven&nbsp;Controllers, app timers |
+| **Jayrun** | Thread and task limits, declared&nbsp;device&nbsp;leases | Context&nbsp;ownership&nbsp;transfer via app transport | App-provisioned&nbsp;engines | Optional dashboard&nbsp;graph, launched by app | Pause,&nbsp;resume,&nbsp;stop,&nbsp;abort | Optional SQLite history, iteration-boundary&nbsp;snapshots | App-defined&nbsp;triggers in Controller or host code |
 | [Apache Airflow](https://github.com/apache/airflow) | Pool slots, pod GPU requests | via Celery / Kubernetes providers | External workers or Kubernetes cluster | Airflow web UI | Fail an active DAG run | Task history, task retries | Timetables, asset events |
 | [Dagster](https://github.com/dagster-io/dagster) | Run limits, concurrency pools | via Kubernetes / Celery | External or hosted Dagster+ Serverless | Dagster webserver | Terminate active runs | Run history, reload prior outputs | Schedules, sensors, asset automation |
 | [Dask&nbsp;Distributed](https://github.com/dask/distributed) | Named worker resources (e.g. GPU) | Tasks and actors on remote workers | Cluster managers, adaptive scaling | Scheduler dashboard (Bokeh) | Cancel futures, restart workers | Recompute from surviving inputs | App or external scheduler |
