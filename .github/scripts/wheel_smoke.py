@@ -21,7 +21,7 @@ def main() -> None:
     args = parser.parse_args()
     root = args.source.resolve()
     import jayrun
-    project = tomllib.loads((root / 'pyproject.toml').read_text())['project']
+    project = tomllib.loads((root / 'pyproject.toml').read_text(encoding='utf-8'))['project']
     assert sys.flags.isolated, 'Use python -I'
     assert not Path(jayrun.__file__).resolve().is_relative_to(root), jayrun.__file__
     assert importlib.metadata.version('jayrun') == jayrun.__version__ == project['version']
@@ -30,7 +30,7 @@ def main() -> None:
     for module in [jayrun, *(importlib.import_module('jayrun.' + name) for name in namespaces)]:
         for name in getattr(module, '__all__', ()):
             getattr(module, name)
-    for code in re.findall(r'```python\n(.*?)```', (root / 'README.md').read_text(), re.S):
+    for code in re.findall(r'```python\n(.*?)```', (root / 'README.md').read_text(encoding='utf-8'), re.S):
         exec(compile(code, 'README.md', 'exec'), {})
     with tempfile.TemporaryDirectory(prefix='jayrun-wheel-') as temporary:
         examples = Path(temporary) / 'examples'

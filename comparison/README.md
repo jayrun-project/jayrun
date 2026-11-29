@@ -71,10 +71,10 @@ Corrections, alternative idiomatic implementations and reproducible performance 
 
 ## Reproduction
 
-From the repository root, use Linux x86-64 and CPython 3.13 with pip 22.3 or newer. The measured machine ran Python 3.13.5, PyTorch 2.9.0+cu130 and NVIDIA driver 580.178.04. The installer creates isolated environments under `comparison/.envs/`. Run the evidence check with standard Python on a machine with or without a GPU.
+From the repository root, use Linux x86-64 and CPython 3.13 with pip 22.3 or newer. The measured machine ran Python 3.13.5, PyTorch 2.9.0+cu130 and NVIDIA driver 580.178.04. The optional `--check-source` flag requires the exact Jayrun 0.4.0 package tree used in the study. The installer creates isolated environments under `comparison/.envs/`. Run the evidence check with standard Python on a machine with or without a GPU.
 
 ```bash
-python3 comparison/check_evidence.py --check-source
+python3 comparison/check_evidence.py
 python3.13 comparison/requirements/install.py
 python3.13 comparison/run.py --framework jayrun
 python3.13 comparison/run.py --framework ray --granularity batch --mode both

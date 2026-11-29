@@ -25,7 +25,7 @@ if TYPE_CHECKING:
     from .registry import GraphRegistry
     from .submission import Submission
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 __all__ = (
     "__version__", "Artifact", "ArtifactContext", "ArtifactField", "ArtifactFlow",

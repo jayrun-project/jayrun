@@ -10,7 +10,7 @@ Define each step with a synchronous or asynchronous Python method. Jayrun passes
 [![CI](https://github.com/jayrun-project/jayrun/actions/workflows/ci.yml/badge.svg)](https://github.com/jayrun-project/jayrun/actions/workflows/ci.yml)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/jayrun-project/jayrun/blob/main/LICENSE)
 
-[Quick start](#quick-start) · [Documentation](https://jayrun.readthedocs.io/en/latest/) · [Tutorials](#tutorials) · [API reference](https://jayrun.readthedocs.io/en/latest/reference/imports.html) · [0.4.0 release notes](https://github.com/jayrun-project/jayrun/releases/tag/v0.4.0)
+[Quick start](#quick-start) · [Documentation](https://jayrun.readthedocs.io/en/latest/) · [Tutorials](#tutorials) · [API reference](https://jayrun.readthedocs.io/en/latest/reference/imports.html) · [0.4.1 release notes](https://github.com/jayrun-project/jayrun/blob/main/CHANGELOG.md#041---2026-11-29)
 
 ## What Jayrun does
 

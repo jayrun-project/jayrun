@@ -4,6 +4,12 @@ All notable changes to Jayrun are documented in this file.
 
 Release notes describe new capabilities, compatibility changes and fixes.
 
+## [0.4.1] - 2026-11-29
+
+### Fixed
+
+- The installed-package smoke check now reads the README and project metadata as UTF-8. On Windows systems using a legacy default encoding, typographic quotation marks in the README could stop the check before it ran the examples.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added
